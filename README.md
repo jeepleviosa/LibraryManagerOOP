@@ -19,17 +19,8 @@ A Java Swing app made for managing a small library of books and magazines as wel
 ## How to run
 Requires JDK 17 or newer.
 
-**IntelliJ:** open the project, then run com.library.Main.
+**IntelliJ:** open the project folder, then run com.library.Main.
 
-**Terimal:**
-mkdir out
-javac -d out $(find src -name "*.java")
-java -cp out com.library.Main
-
-**PowerShell:** 
-mkdir out
-javac -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
-java -cp out com.library.Main
 
 ## Reflection
 
