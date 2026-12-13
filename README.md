@@ -20,6 +20,7 @@ A Java Swing app made for managing a small library of books and magazines as wel
 Requires JDK 17 or newer.
 
 **IntelliJ:** open the project folder, then run com.library.Main.
+(if the files are plain go to File -> Project Structure -> + -> Import or New Module)
 
 
 ## Reflection
