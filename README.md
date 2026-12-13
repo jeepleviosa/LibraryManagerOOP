@@ -21,6 +21,16 @@ Requires JDK 17 or newer.
 
 **IntelliJ:** open the project, then run com.library.Main.
 
+**Terimal:**
+mkdir out
+javac -d out $(find src -name "*.java")
+java -cp out com.library.Main
+
+**PowerShell:** 
+mkdir out
+javac -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp out com.library.Main
+
 ## Reflection
 
 This project despite the short timeframe was actually quite fulfilling, I learned a lot from this project and proud of the result despite it looking quite amateurish in nature. I think the hardest part for me is doing the GUI as it is quite long and I am very unfamiliar with it, the many things I can possibly do in the MainFrame class is really overwhelming. Also keeping the GUI and the data separate was stress-inducing to me,it was needed for the Library class to own the ArrayList, so I made the table model ask Library for its rows every time it redraws. Getting it to work took a long while to understand and making it work was a achievement. Lastly hoping that bad input dont crash the program was tricky. Thankfully it worked. :)
