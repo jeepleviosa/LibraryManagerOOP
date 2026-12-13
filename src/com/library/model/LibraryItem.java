@@ -13,7 +13,7 @@ public abstract  class LibraryItem implements Borrowable{
     private boolean libItmBorrowed;
     private String libItmBorrower = "";
 
-    //only subclass can call this this ;D
+    //only subclass can call this  ;D
     protected LibraryItem(int libItmId, String libItmTitle, int libItmYear){
         this.libItmId = libItmId;
         setLibItmTitle(libItmTitle);

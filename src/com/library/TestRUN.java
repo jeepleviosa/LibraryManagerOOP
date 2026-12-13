@@ -5,6 +5,7 @@ import com.library.model.LibraryItem;
 import com.library.model.Magazine;
 import com.library.services.Library;
 
+// disregard this I only wanted to know if the functions are working before doing the GUI :)
 public class TestRUN {
     public static void main(String[] args){
         Library lib = new Library();
