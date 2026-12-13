@@ -17,7 +17,7 @@ A Java Swing app made for managing a small library of books and magazines as wel
 - Double-click a row to see the item's full details
 
 ## How to run
-Requires JDK 17 or newer.
+Requires JDK 17 or newer. (I used 21 for this project)
 
 **IntelliJ:** open the project folder, then run com.library.Main.
 (if the files are plain go to File -> Project Structure -> + -> Import or New Module)
