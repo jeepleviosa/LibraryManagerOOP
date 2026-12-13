@@ -14,9 +14,10 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
-
+//This is the main window
 public class MainFrame extends JFrame{
 
+    //uses a library to get data
     private final Library library = new Library();
     private final JTextField fieldForSearch = new JTextField(20);
     private final ItemFormPanel form = new ItemFormPanel();
@@ -24,14 +25,17 @@ public class MainFrame extends JFrame{
     private final JTable table = new JTable(model);
 
     public MainFrame(){
-        super("-----KASANE TETO'S LIBRARY MANAGEMENT SYSTEM-----");
-        seed();
+        super("-----KASANE TETO'S LIBRARY MANAGEMENT SYSTEM-----"); //window title
+        seed(); //some sample books because why not and i liked those
 
+
+        // this is how the window is set up when :)
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(920,650);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(8,8));
 
+        //resides on top of the program the search bar :)
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         searchPanel.add(new JLabel("Search for title/author: "));
         searchPanel.add(fieldForSearch);
@@ -39,10 +43,12 @@ public class MainFrame extends JFrame{
         searchPanel.add(clearSearch);
         add(searchPanel, BorderLayout.NORTH);
 
+        //this resides on the center, table inside a scroll pane :)
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setRowHeight(24);
         add(new JScrollPane(table), BorderLayout.CENTER);
 
+        //this is the bottom where the fill up form and buttons are gonna be :)
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
         JButton addBtn = new JButton("Add");
         JButton updBtn = new JButton("Update");
@@ -60,6 +66,7 @@ public class MainFrame extends JFrame{
         south.add(buttons, BorderLayout.SOUTH);
         add(south,BorderLayout.SOUTH);
 
+        //this is the Kasane Teto picture you see in the background :D
         java.net.URL url = MainFrame.class.getResource("tetoris.png");
         if(url != null){
             Image img = new ImageIcon(url).getImage().getScaledInstance(250, -1, Image.SCALE_SMOOTH);
@@ -67,6 +74,7 @@ public class MainFrame extends JFrame{
             south.add(whe, BorderLayout.NORTH);
         }
 
+        //those are the events which connects the buttons to the methods making them work as intended :)
         addBtn.addActionListener(e -> addItem());
         updBtn.addActionListener(e -> updateSelected());
         delBtn.addActionListener(e -> deleteSelected());
@@ -76,7 +84,7 @@ public class MainFrame extends JFrame{
         clearSearch.addActionListener(e -> {fieldForSearch.setText(""); applyFilter();});
         fieldForSearch.addActionListener(e -> applyFilter());
 
-
+        //The colors used in the program. The color palette is inspired of the song "Fukkireta" :D
         Color bg = new Color(0xFFC6BB);
         Color pane = new Color(0xFFFFFF);
         Color frm = new Color(0XD5838D);
@@ -85,6 +93,8 @@ public class MainFrame extends JFrame{
         south.setBackground(bg);
         form.setBackground(frm);
 
+
+        //Filters in live time while you are typing :)
         fieldForSearch.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
@@ -100,10 +110,14 @@ public class MainFrame extends JFrame{
             }
         });
 
+        // when a row is selected the values should be copied into the form for editing purposes :)
         table.getSelectionModel().addListSelectionListener(e->{
             if(!e.getValueIsAdjusting()) fillFromFormSelection();
         });
 
+
+        //the double click to show details :)
+        //runs both versions of getDetails() (Book and Magazine) :)
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -118,6 +132,10 @@ public class MainFrame extends JFrame{
 
     }
 
+
+    //the actions you do are below :o
+
+    //The way to add stuff. It reads the form, validates it, creates a Book or Magazine, stores it and refreshes :)
     private void addItem(){
         try {
             int year = parseYear();
@@ -134,6 +152,7 @@ public class MainFrame extends JFrame{
         }
     }
 
+    //updates the selected item it goes by its type so a book can't turn into a magazine and vice versa :)
     private void updateSelected(){
         LibraryItem item = selectedItem();
         if(item == null){
@@ -164,6 +183,7 @@ public class MainFrame extends JFrame{
         }
     }
 
+    //confirm with the user to delete the selected item from the Library :)
     private void deleteSelected(){
         LibraryItem item = selectedItem();
         if(item == null){
@@ -179,6 +199,7 @@ public class MainFrame extends JFrame{
         }
     }
 
+    //borrows the selected, asks for a name, then calls borrow from the Borrowable interface so yea :)
     private void borrowSelected(){
         LibraryItem item = selectedItem();
         if(item == null){
@@ -202,6 +223,8 @@ public class MainFrame extends JFrame{
             }
     }
 
+
+    //returns the selected item making it available again(yay) :D
     private void returnSelected() {
         LibraryItem item = selectedItem();
         if(item == null){
@@ -217,6 +240,9 @@ public class MainFrame extends JFrame{
     }
 
 
+    //Some Helper Functions Below
+
+    //parse year text into an  :)
     private int parseYear(){
         try {
             return Integer.parseInt(form.getYearText());
@@ -225,6 +251,7 @@ public class MainFrame extends JFrame{
         }
     }
 
+    //the same with parseYear() but with the issue number instead :)
     private int parseIssue(){
         try {
             return Integer.parseInt(form.getIssueText());
@@ -233,11 +260,13 @@ public class MainFrame extends JFrame{
         }
     }
 
+    //this function finds which item is selected :I
     private LibraryItem selectedItem() {
         int row = table.getSelectedRow();
         return row < 0 ? null : model.itemAt(row);
     }
 
+    //copies the selected row into the form while switching the type box to match :P
     private void fillFromFormSelection() {
         LibraryItem item = selectedItem();
         if(item == null){
@@ -252,23 +281,28 @@ public class MainFrame extends JFrame{
         }
     }
 
+    //clears the thing :)
     private void clearForm(){
         form.clear();
         table.clearSelection();
     }
 
+    //tells the table model to filter which text :T
     private void applyFilter(){
         model.setFilter(fieldForSearch.getText());
     }
 
+    //tells the table that the data change so it refreshes :O
     private void refresh() {
         model.fireTableDataChanged();
     }
 
+    //the error dialog in a nutshell :)
     private void error(String msg){
         JOptionPane.showMessageDialog(this, msg, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
+    //some sample books to experiment on and to show it is really working :D
     private void seed(){
         library.add(new Book(library.nextID(),"Twilight", "Stephenie Meyer", 2005, "Fiction"));
         library.add(new Book(library.nextID(),"Project Hail Mary", "Andy Weir", 2021, "Sci-Fi"));
@@ -276,6 +310,7 @@ public class MainFrame extends JFrame{
         library.add(new Magazine(library.nextID(), "Vogue", 2023, 7));
     }
 
+    //an inner class the feeds data to the JTable :O
     private class LibraryTableModel extends AbstractTableModel{
         private final String[] cols = {"Title", "Author", "Year", "Genre", "Status"};
         private String filter = "";
@@ -285,11 +320,13 @@ public class MainFrame extends JFrame{
             fireTableDataChanged();
         }
 
+        // shows where the item is at using the same filter list as the table :3
         LibraryItem itemAt(int row){
             List<LibraryItem> view = library.search(filter);
             return row >= 0 && row < view.size() ? view.get(row) : null;
         }
 
+        //returns the counts(rows and cols) and name(col only) :O
         @Override
         public int getRowCount(){
             return library.search(filter).size();
@@ -305,6 +342,7 @@ public class MainFrame extends JFrame{
             return cols[c];
         }
 
+        //is called every visible cell :)
         @Override
         public Object getValueAt(int row, int col){
             LibraryItem i = itemAt(row);
