@@ -16,7 +16,7 @@ public class ItemFormPanel extends JPanel {
     private final JTextField fieldForTitle = new JTextField();
     private final JTextField fieldForAuthor = new JTextField();
     private final JTextField fieldForYear = new JTextField();
-    private final JComboBox<String> boxForGenre = JComboBox<>(GENRES);
+    private final JComboBox<String> boxForGenre = new JComboBox<>(GENRES);
     private final JTextField fieldForIssue = new JTextField();
 
 
